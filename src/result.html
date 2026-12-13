@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>截图结果</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="result-body">
+  <div class="result">
+    <header>
+      <h1>截图结果</h1>
+      <span class="meta" id="meta">加载中…</span>
+    </header>
+    <div class="preview" id="preview-wrap">
+      <img id="preview" alt="截图预览" />
+    </div>
+    <div class="bar">
+      <button class="primary" id="btn-copy" type="button">复制到剪贴板</button>
+      <button id="btn-reveal" type="button">在文件夹中显示</button>
+      <span class="spacer"></span>
+      <button id="btn-close" type="button">关闭</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="result.js"></script>
+</body>
+</html>

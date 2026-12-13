@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>SnapFlow</title>
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body class="overlay-body">
+  <img id="shot" alt="" draggable="false" />
+  <canvas id="dim"></canvas>
+
+  <div id="sel" class="sel" style="display: none">
+    <span class="handle" data-dir="nw"></span>
+    <span class="handle" data-dir="n"></span>
+    <span class="handle" data-dir="ne"></span>
+    <span class="handle" data-dir="e"></span>
+    <span class="handle" data-dir="se"></span>
+    <span class="handle" data-dir="s"></span>
+    <span class="handle" data-dir="sw"></span>
+    <span class="handle" data-dir="w"></span>
+  </div>
+
+  <div class="hint" id="hint">拖动鼠标选择区域 · Enter 确认 · Esc 取消</div>
+
+  <div class="toolbar" id="toolbar" hidden>
+    <span class="size" id="size-text">0 × 0</span>
+    <button class="primary" id="btn-ok" type="button">完成</button>
+    <button id="btn-cancel" type="button">取消</button>
+  </div>
+
+  <div class="mag-wrap" id="mag-wrap" hidden>
+    <canvas id="magnifier"></canvas>
+    <span class="mag-pos" id="mag-pos">0, 0</span>
+  </div>
+
+  <script src="overlay.js"></script>
+</body>
+</html>
