@@ -2,6 +2,7 @@
   "name": "snapflow",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
   "description": "SnapFlow - 截图 / 滚动截图工具 (Rust + Tauri 2)",
   "scripts": {
     "dev": "tauri dev",

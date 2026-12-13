@@ -2,7 +2,8 @@
 name = "screenshot-tool"
 version = "0.1.0"
 description = "SnapFlow - 截图 & 滚动截图工具"
-authors = ["SnapFlow"]
+authors = ["stragy"]
+license = "MIT"
 edition = "2021"
 rust-version = "1.80"
 
