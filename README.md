@@ -5,6 +5,8 @@
 
 ![icon](src-tauri/icons/128x128.png)
 
+> **下载**：最新 Windows 版见 [Releases](https://github.com/stragy/simplest-screenshot-tool/releases/latest)（`SnapFlow.exe`，绿色单文件，需要 WebView2）。
+
 ## 功能
 
 - **区域截图**：全屏冻结画面 → 拖拽框选 → 可拖动、可拖拽 8 个手柄微调 → 放大镜 + 像素坐标 → 保存 / 复制到剪贴板。
