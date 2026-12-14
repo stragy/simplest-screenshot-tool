@@ -1,0 +1,42 @@
+[
+  {
+    "case": "主窗口启动",
+    "ok": true,
+    "detail": "(104, 29, 580, 768)"
+  },
+  {
+    "case": "窗口枚举",
+    "ok": true,
+    "detail": "[{\"hwnd\": 329752, \"title\": \"SnapFlow 截图工具\", \"class\": \"Tauri Window\", \"rect\": [104, 29, 580, 768]}, {\"hwnd\": 1312840, \"title\": \"截图结果 - SnapFlow\", \"class\": \"Tauri Window\", \"rect\": [295, 29, 1071, 708]}]"
+  },
+  {
+    "case": "主窗口启动",
+    "ok": true,
+    "detail": "(104, 29, 580, 768)"
+  },
+  {
+    "case": "全屏截图",
+    "ok": true,
+    "detail": "{\"file\": \"Fullscreen_20261213_010131.png\", \"size\": [1366, 768], \"clipboard\": [1366, 768], \"result_window\": true}"
+  },
+  {
+    "case": "区域截图(快捷键+选区+Enter)",
+    "ok": true,
+    "detail": "{\"overlay\": true, \"file\": \"Screenshot_20261213_010139.png\", \"size\": [1366, 768], \"clipboard\": [1366, 768], \"result_window\": true}"
+  },
+  {
+    "case": "设置持久化(settings.json)",
+    "ok": true,
+    "detail": "{\"stickyTop\": 0, \"scrollDelayMs\": 450, \"scrollMaxFrames\": 40, \"autoCopy\": true, \"saveDir\": \"C:\\\\Users\\\\Administrator\\\\Pictures\\\\ScreenshotTool\", \"scrollStep\": 4}"
+  },
+  {
+    "case": "Esc 取消并恢复主窗口",
+    "ok": true,
+    "detail": "{\"overlay\": true, \"main\": [104, 29, 580, 768], \"overlay_closed\": true}"
+  },
+  {
+    "case": "滚动截图-静态画面容错",
+    "ok": true,
+    "detail": "{\"overlay\": true, \"main_restored\": true, \"new\": []}"
+  }
+]

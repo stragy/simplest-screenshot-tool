@@ -1,0 +1,47 @@
+{
+  "project": "SnapFlow 截图工具 (Rust + Tauri 2, Windows)",
+  "time": "2026-12-12 18:20 GMT+8",
+  "analysis": {
+    "architecture": "原生 HTML/CSS/JS 前端 (src/) + Tauri 2 Rust 后端 (src-tauri/src/)，14 个 IPC 命令，xcap 截屏、image 拼接、Win32 滚轮注入、arboard 剪贴板",
+    "modules": ["main.rs 入口/命令注册", "commands.rs 截图流程/窗口管理/快捷键", "capture.rs 屏幕捕获与裁剪", "stitch.rs 行签名+逐像素校验的拼接算法", "scroll.rs 自动滚动逐帧采集", "settings.rs 配置持久化", "state.rs 共享状态", "util.rs Win32/保存/剪贴板"],
+    "shortcuts": ["Ctrl+Shift+A 区域截图", "Ctrl+Shift+S 滚动截图", "Ctrl+Shift+X 停止滚动"],
+    "config": "%APPDATA%/com.snapflow.desktop/settings.json",
+    "output": "图片/ScreenshotTool，PNG，自动复制到剪贴板"
+  },
+  "build": {
+    "toolchain": "rustc/cargo 1.100.1 stable-x86_64-pc-windows-msvc, Node v22.23.4",
+    "target_dir": "G:/build/snapflow-target (ASCII 路径，规避中文路径下 MinGW ld/windres 问题)",
+    "cargo_test": "通过，2/2 单元测试 (stitch::tests)，耗时 12m46s",
+    "cargo_build_release": "通过，耗时 20m35s，产物 G:/build/snapflow-target/release/screenshot-tool.exe (5,495,808 bytes, LTO+strip)",
+    "tauri_cli": "未安装 cargo-tauri；NSIS 安装包未生成（cargo build --release 即可产出可执行文件）"
+  },
+  "environment_issue": {
+    "symptom": "直接启动 exe 时主窗口全白且不响应消息，WebView2 浏览器进程崩溃",
+    "evidence": "Crashpad/watson_metadata: msedgewebview2.exe 131.0.2903.86, ModuleName=msedge.dll, SubCode=0x80000003, WV=screenshot-tool.exe",
+    "workaround": "启动前设置环境变量 WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=\"--no-sandbox --disable-features=RendererCodeIntegrity\"（或加 --disable-gpu）",
+    "residual": "动态创建的 WebView2 窗口（选区层/结果窗口/HUD）偶发首次合成延迟白屏，激活或稍后可正常显示；不影响命令链路"
+  },
+  "automated_suite": {
+    "command": "/e/python/python.exe scripts/e2e_test.py",
+    "result": "8/8 passed",
+    "cases": ["主窗口启动", "窗口枚举", "全屏截图(文件 1366x768 + 剪贴板 + 结果窗口)", "区域截图(全局快捷键 + 选区 + Enter, 1366x768 + 剪贴板)", "设置持久化 settings.json", "Esc 取消并恢复主窗口", "滚动截图静态画面容错", "主窗口启动(重复)"]
+  },
+  "manual_e2e": [
+    {"case": "设置写入与跨进程读取", "result": "PASS", "detail": "maxFrames 40 -> 12 写入 settings.json；重启 release 版后 UI 显示 12"},
+    {"case": "结果窗口「复制到剪贴板」", "result": "PASS", "detail": "清空剪贴板后点击按钮，恢复 700x2160 图像"},
+    {"case": "结果窗口「在文件夹中显示」", "result": "PASS", "detail": "打开资源管理器并选中截图目录"},
+    {"case": "滚动截图完整链路", "result": "PASS", "detail": "scroll_fixture.py 夹具 + Ctrl+Shift+S + 选区 + Enter；12 帧拼接成 700x2160 长图；108/108 条带颜色与理论值完全一致(平均误差 0.0)，无重复/断裂"},
+    {"case": "release 可执行文件", "result": "PASS", "detail": "启动正常，设置加载正确，区域截图产生 1366x768 PNG 与剪贴板图像"}
+  ],
+  "known_limitations": [
+    "选区必须精确落在可滚动内容区域内；包含静止区域会让 find_offset 的逐像素校验失败，滚动截图以「没有捕捉到滚动内容」优雅报错",
+    "大图 PNG 保存约需 3~4 秒，结果窗口在保存完成后才出现",
+    "Ctrl+Shift+X 停止滚动快捷键未做单独端到端验证",
+    "未生成 NSIS 安装包"
+  ],
+  "artifacts": {
+    "scripts": ["scripts/e2e_test.py", "scripts/scroll_fixture.py"],
+    "report": ".workbuddy/e2e/report.json",
+    "screenshots": ".workbuddy/e2e/*.png"
+  }
+}
